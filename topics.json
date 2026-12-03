@@ -1,0 +1,428 @@
+[
+  {
+    "id": "toaster",
+    "zone": "Kitchen",
+    "title": "How a Toaster Knows When to Pop",
+    "tag": "KITCHEN \u00b7 THERMAL",
+    "slides": [
+      {
+        "kicker": "01 / THE HOOK",
+        "headline": "There is no timer inside most toasters.",
+        "body": "Cheap and classic pop-up toasters don't count seconds. They use a tiny strip of two fused metals that bends as it heats up.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='50' y='65' width='180' height='100' rx='14' stroke='#E6EAF0' stroke-width='2'/><path d='M85 65V42C85 36 90 32 96 32H184C190 32 195 36 195 42V65' stroke='#FF5E1A' stroke-width='2' stroke-dasharray='4 4'/><rect x='230' y='95' width='14' height='8' rx='2' fill='#FF5E1A'/><line x1='80' y1='115' x2='200' y2='115' stroke='#4A5260' stroke-width='1.5'/><circle cx='95' cy='140' r='8' stroke='#E6EAF0' stroke-width='1.5'/><line x1='95' y1='140' x2='100' y2='135' stroke='#FF5E1A' stroke-width='1.5'/><text x='140' y='186' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>NO CLOCK \u00b7 PURE PHYSICS</text></svg>"
+      },
+      {
+        "kicker": "02 / THE MECHANISM",
+        "headline": "Two metals expand at different speeds.",
+        "body": "Brass expands faster than steel when heated. Bond them together into a bimetallic strip, and heat forces the strip to curve.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='40' y='88' width='14' height='24' fill='#2A303C' stroke='#E6EAF0' stroke-width='1.5'/><path d='M54 96 Q140 96 220 68' stroke='#FF5E1A' stroke-width='5' stroke-linecap='round'/><path d='M54 102 Q140 102 222 74' stroke='#E6EAF0' stroke-width='5' stroke-linecap='round'/><text x='226' y='64' fill='#FF5E1A' font-family='monospace' font-size='9'>BRASS (FAST)</text><text x='226' y='82' fill='#E6EAF0' font-family='monospace' font-size='9'>STEEL (SLOW)</text><path d='M130 135 L130 115 M125 120 L130 115 L135 120' stroke='#FF5E1A' stroke-width='1.5'/><text x='130' y='152' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>HEAT APPLIED</text></svg>"
+      },
+      {
+        "kicker": "03 / INTERACTIVE",
+        "headline": "Turn up the heat to trip the latch.",
+        "body": "Drag the slider to heat the bimetallic strip. Watch it bend until it breaks the electromagnet circuit and pops the toast.",
+        "widget": {
+          "type": "toaster-slider"
+        }
+      },
+      {
+        "kicker": "04 / THE DIAL",
+        "headline": "The darkness dial just moves the trip point.",
+        "body": "Turning the dial to '5' doesn't make the coils hotter\u2014it simply moves the contact farther away so the strip has to bend more before popping.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='140' cy='96' r='48' stroke='#E6EAF0' stroke-width='2'/><circle cx='140' cy='96' r='36' stroke='#2A303C' stroke-width='1.5' stroke-dasharray='3 3'/><line x1='140' y1='96' x2='170' y2='72' stroke='#FF5E1A' stroke-width='3' stroke-linecap='round'/><circle cx='140' cy='96' r='5' fill='#FF5E1A'/><text x='80' y='100' fill='#8A94A6' font-family='monospace' font-size='10'>1</text><text x='137' y='40' fill='#8A94A6' font-family='monospace' font-size='10'>3</text><text x='194' y='100' fill='#FF5E1A' font-family='monospace' font-size='10'>5</text><text x='140' y='172' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>SAME HEAT \u00b7 LONGER BEND DISTANCE</text></svg>"
+      }
+    ],
+    "questions": [
+      {
+        "level": "01 \u00b7 BASICS",
+        "q": "Why doesn't the toast pop back up the second I let go of the lever?",
+        "slides": [
+          {
+            "kicker": "01 / ELECTROMAGNET LATCH",
+            "headline": "A tiny electromagnet holds the tray down.",
+            "body": "Pushing the lever closes a switch that powers both the glowing coils and a small electromagnet at the base, locking the metal tray in place.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='70' y='40' width='140' height='14' rx='3' stroke='#E6EAF0' stroke-width='2'/><rect x='115' y='110' width='50' height='30' rx='4' stroke='#FF5E1A' stroke-width='2'/><path d='M125 110V95M140 110V95M155 110V95' stroke='#FF5E1A' stroke-width='1.5' stroke-dasharray='2 2'/><text x='140' y='162' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>POWER ON = MAGNET LOCKED</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "02 \u00b7 MECHANICS",
+        "q": "Why does the second batch always toast faster?",
+        "slides": [
+          {
+            "kicker": "01 / RESIDUAL HEAT",
+            "headline": "The bimetallic strip starts pre-warmed.",
+            "body": "Because the toaster interior is still hot, the strip is already halfway bent\u2014so it hits the trip switch much sooner unless a microchip compensates.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M50 110 Q140 110 220 110' stroke='#4A5260' stroke-width='2' stroke-dasharray='4 4'/><path d='M50 110 Q140 100 220 80' stroke='#FF5E1A' stroke-width='3'/><text x='140' y='148' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>COLD START VS. WARM START</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "03 \u00b7 CHEMISTRY",
+        "q": "What actually turns white bread brown and crispy?",
+        "slides": [
+          {
+            "kicker": "01 / MAILLARD REACTION",
+            "headline": "Sugars and amino acids fuse at 310\u00b0F (154\u00b0C).",
+            "body": "Infrared heat dries the surface first. Once water evaporates, proteins and sugars react to create hundreds of new roasted flavor compounds.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='45' width='150' height='85' rx='10' stroke='#E6EAF0' stroke-width='2'/><path d='M95 35 Q100 22 95 14 M140 35 Q145 22 140 14 M185 35 Q190 22 185 14' stroke='#FF5E1A' stroke-width='2' stroke-linecap='round'/><text x='140' y='92' fill='#FF5E1A' font-family='monospace' font-size='11' text-anchor='middle'>310\u00b0F+ \u00b7 MAILLARD</text><text x='140' y='156' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>WATER OUT -> FLAVOR COMPOUNDS IN</text></svg>"
+          },
+          {
+            "kicker": "02 / PYROLYSIS",
+            "headline": "Go past 350\u00b0F and it turns to pure carbon.",
+            "body": "Leave it in too long and the Maillard reaction gives way to pyrolysis\u2014thermal decomposition that leaves behind bitter black charcoal.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><line x1='40' y1='100' x2='240' y2='100' stroke='#2A303C' stroke-width='4'/><line x1='40' y1='100' x2='160' y2='100' stroke='#FF5E1A' stroke-width='4'/><circle cx='160' cy='100' r='6' fill='#FF5E1A'/><text x='95' y='82' fill='#E6EAF0' font-family='monospace' font-size='9' text-anchor='middle'>GOLDEN (310\u00b0F)</text><text x='205' y='82' fill='#FF5E1A' font-family='monospace' font-size='9' text-anchor='middle'>CARBON (350\u00b0F+)</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "04 \u00b7 DEEP DIVE",
+        "q": "Why do the coils glow orange without melting?",
+        "slides": [
+          {
+            "kicker": "01 / NICHROME ALLOY",
+            "headline": "High resistance + a self-healing oxide skin.",
+            "body": "Toaster wires are made of nichrome (80% nickel, 20% chromium). It resists electricity enough to glow at ~1,100\u00b0F while melting at 2,550\u00b0F.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M45 90 Q60 55 75 90 T105 90 T135 90 T165 90 T195 90 T225 90' stroke='#FF5E1A' stroke-width='3' fill='none'/><text x='140' y='145' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>80% NICKEL \u00b7 20% CHROMIUM</text></svg>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anc",
+    "zone": "Everyday Tech",
+    "title": "How Noise-Canceling Headphones Erase Sound",
+    "tag": "TECH \u00b7 ACOUSTICS",
+    "slides": [
+      {
+        "kicker": "01 / THE HOOK",
+        "headline": "They don't block noise. They fight it with more noise.",
+        "body": "Active Noise Cancellation (ANC) listens to the room around you and blasts an exact upside-down copy of that sound into your ear.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M75 120 C75 65 205 65 205 120' stroke='#E6EAF0' stroke-width='3'/><rect x='62' y='105' width='26' height='48' rx='10' stroke='#E6EAF0' stroke-width='2'/><rect x='192' y='105' width='26' height='48' rx='10' stroke='#E6EAF0' stroke-width='2'/><circle cx='75' cy='129' r='4' fill='#FF5E1A'/><circle cx='205' cy='129' r='4' fill='#FF5E1A'/><text x='140' y='180' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>TINY MICS SAMPLE OUTSIDE SOUND</text></svg>"
+      },
+      {
+        "kicker": "02 / DESTRUCTIVE INTERFERENCE",
+        "headline": "Peak + Valley = Silence.",
+        "body": "Sound is just air pressure waves. When a high-pressure peak meets an identical low-pressure trough, they cancel out to flat air.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M30 70 Q65 30 100 70 T170 70 T240 70' stroke='#E6EAF0' stroke-width='2'/><path d='M30 120 Q65 160 100 120 T170 120 T240 120' stroke='#FF5E1A' stroke-width='2'/><line x1='30' y1='165' x2='240' y2='165' stroke='#8A94A6' stroke-width='2' stroke-dasharray='4 4'/><text x='246' y='74' fill='#E6EAF0' font-family='monospace' font-size='9'>NOISE</text><text x='246' y='124' fill='#FF5E1A' font-family='monospace' font-size='9'>ANTI</text><text x='246' y='168' fill='#8A94A6' font-family='monospace' font-size='9'>ZERO</text></svg>"
+      },
+      {
+        "kicker": "03 / INTERACTIVE",
+        "headline": "Flip ANC on to invert the wave.",
+        "body": "Toggle the switch to generate the anti-noise wave and watch the combined air pressure flatten into silence.",
+        "widget": {
+          "type": "anc-toggle"
+        }
+      },
+      {
+        "kicker": "04 / THE SPEED",
+        "headline": "It all happens in microseconds.",
+        "body": "Sound travels at ~343 m/s. The headphone chip has to hear the wave, invert it, and fire the speaker before the outside sound crosses 1 cm of foam.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='100' y='65' width='80' height='60' rx='8' stroke='#FF5E1A' stroke-width='2'/><text x='140' y='99' fill='#E6EAF0' font-family='monospace' font-size='11' text-anchor='middle'>DSP CHIP</text><line x1='35' y1='95' x2='100' y2='95' stroke='#E6EAF0' stroke-width='2'/><line x1='180' y1='95' x2='245' y2='95' stroke='#FF5E1A' stroke-width='2'/><text x='140' y='158' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>LATENCY BUDGET: &lt; 0.00003 SEC</text></svg>"
+      }
+    ],
+    "questions": [
+      {
+        "level": "01 \u00b7 BASICS",
+        "q": "Why do they erase plane engines but not people talking?",
+        "slides": [
+          {
+            "kicker": "01 / PREDICTABLE VS. RANDOM",
+            "headline": "Engines drone. Human speech spikes.",
+            "body": "Low, steady hums (50\u2013500 Hz) have long, predictable wavelengths. Sharp consonants in speech change too fast for the chip to predict in time.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M30 65 Q70 35 110 65 T190 65 T250 65' stroke='#FF5E1A' stroke-width='2'/><path d='M30 125 L55 125 L62 100 L70 145 L78 115 L95 125 L130 125 L138 95 L146 150 L156 125 L250 125' stroke='#E6EAF0' stroke-width='1.5'/><text x='140' y='168' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>STEADY HUM (EASY) VS. VOICE (HARD)</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "02 \u00b7 SENSATION",
+        "q": "Why does ANC sometimes feel like ear pressure?",
+        "slides": [
+          {
+            "kicker": "01 / BRAIN ILLUSION",
+            "headline": "Your eardrum isn't actually pressurized.",
+            "body": "Your brain expects low-frequency rumble to be present in every room. When ANC abruptly removes it, your brain misinterprets the void as altitude pressure.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='140' cy='85' r='40' stroke='#E6EAF0' stroke-width='2'/><circle cx='140' cy='85' r='20' stroke='#FF5E1A' stroke-width='2' stroke-dasharray='3 3'/><text x='140' y='154' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>MISSING LOW FREQ = 'CABIN PRESSURE'</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "03 \u00b7 HARDWARE",
+        "q": "Why do premium headphones have mics on the inside too?",
+        "slides": [
+          {
+            "kicker": "01 / HYBRID ANC",
+            "headline": "Outside mic predicts; inside mic corrects.",
+            "body": "A 'feedforward' mic outside catches noise early, while a 'feedback' mic inside the earcup listens for anything that leaked through and scrubs it out.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='110' y='40' width='60' height='95' rx='16' stroke='#E6EAF0' stroke-width='2'/><circle cx='98' cy='88' r='6' fill='#E6EAF0'/><circle cx='140' cy='88' r='6' fill='#FF5E1A'/><text x='65' y='88' fill='#E6EAF0' font-family='monospace' font-size='9' text-anchor='end'>OUTER</text><text x='182' y='88' fill='#FF5E1A' font-family='monospace' font-size='9'>INNER</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "04 \u00b7 DEEP DIVE",
+        "q": "Why can't ANC cancel high-pitched sounds?",
+        "slides": [
+          {
+            "kicker": "01 / SHORT WAVELENGTHS",
+            "headline": "Tiny timing errors make it louder, not quieter.",
+            "body": "At 4,000 Hz, a sound wave is only 8 cm long. If the anti-wave is off by just a fraction of a millisecond, peak meets peak and amplifies the noise.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M40 90 Q50 55 60 90 T80 90 T100 90 T120 90 T140 90 T160 90 T180 90 T200 90 T220 90 T240 90' stroke='#FF5E1A' stroke-width='2'/><text x='140' y='150' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>PASSIVE FOAM HANDLES HIGH FREQUENCIES</text></svg>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airplane-window",
+    "zone": "Transit",
+    "title": "Why Airplane Windows Have a Tiny Pinhole",
+    "tag": "TRANSIT \u00b7 AEROSPACE",
+    "slides": [
+      {
+        "kicker": "01 / THE HOOK",
+        "headline": "It's a breather hole\u2014and it's saving your window.",
+        "body": "At 36,000 feet, outside air pressure drops by 75%. That tiny hole makes sure only the strongest pane takes the load.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='85' y='30' width='110' height='140' rx='50' stroke='#E6EAF0' stroke-width='2.5'/><rect x='97' y='42' width='86' height='116' rx='40' stroke='#2A303C' stroke-width='1.5'/><circle cx='140' cy='135' r='4' fill='#FF5E1A'/><line x1='148' y1='135' x2='210' y2='135' stroke='#FF5E1A' stroke-width='1.5'/><text x='214' y='138' fill='#FF5E1A' font-family='monospace' font-size='9'>BLEED HOLE</text></svg>"
+      },
+      {
+        "kicker": "02 / THREE PANES",
+        "headline": "There are actually three acrylic panes.",
+        "body": "The inner pane you touch is just a scratch guard. The outer pane holds cabin pressure, and the middle pane\u2014with the pinhole\u2014is the backup.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='45' width='12' height='110' rx='3' stroke='#8A94A6' stroke-width='1.5'/><rect x='134' y='45' width='12' height='110' rx='3' stroke='#E6EAF0' stroke-width='2'/><rect x='203' y='45' width='14' height='110' rx='3' stroke='#FF5E1A' stroke-width='2.5'/><circle cx='140' cy='125' r='3' fill='#FF5E1A'/><text x='71' y='175' fill='#8A94A6' font-family='monospace' font-size='9' text-anchor='middle'>INNER</text><text x='140' y='175' fill='#E6EAF0' font-family='monospace' font-size='9' text-anchor='middle'>MIDDLE</text><text x='210' y='175' fill='#FF5E1A' font-family='monospace' font-size='9' text-anchor='middle'>OUTER</text></svg>"
+      },
+      {
+        "kicker": "03 / INTERACTIVE",
+        "headline": "Climb to 36,000 ft to see the pressure shift.",
+        "body": "Drag the altitude slider. Watch cabin air bleed through the pinhole so the outer pane carries 100% of the pressure difference.",
+        "widget": {
+          "type": "altitude-slider"
+        }
+      },
+      {
+        "kicker": "04 / BONUS JOB",
+        "headline": "It also stops the window from fogging up.",
+        "body": "By letting dry cabin air slowly equalize between the panes, the bleed hole prevents moisture from freezing into frost between the layers.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='95' y='35' width='90' height='120' rx='42' stroke='#E6EAF0' stroke-width='2'/><path d='M120 75 L160 75 M140 55 L140 95 M126 61 L154 89 M154 61 L126 89' stroke='#4A5260' stroke-width='1.5'/><circle cx='140' cy='132' r='3.5' fill='#FF5E1A'/><text x='140' y='178' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>EQUALIZED AIR = CLEAR VIEW</text></svg>"
+      }
+    ],
+    "questions": [
+      {
+        "level": "01 \u00b7 BASICS",
+        "q": "What happens if the outer pane actually cracks mid-flight?",
+        "slides": [
+          {
+            "kicker": "01 / FAIL-SAFE BACKUP",
+            "headline": "The middle pane instantly takes over.",
+            "body": "The middle pane is built just as strong as the outer pane. Even with the tiny pinhole, cabin air leaks so slowly that the plane's pressurization system easily keeps up.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='110' y='35' width='14' height='100' rx='3' stroke='#FF5E1A' stroke-width='2.5'/><path d='M180 35 L186 70 L176 95 L184 135' stroke='#4A5260' stroke-width='2' stroke-dasharray='4 3'/><text x='140' y='160' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>MIDDLE PANE HOLDS FULL PRESSURE</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "02 \u00b7 DESIGN",
+        "q": "Why are airplane windows oval instead of square?",
+        "slides": [
+          {
+            "kicker": "01 / STRESS CONCENTRATION",
+            "headline": "Sharp corners tear under cabin pressure.",
+            "body": "In the 1950s, the de Havilland Comet had square windows. Every pressurization cycle concentrated metal fatigue at the 90\u00b0 corners until the fuselage ripped.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='50' y='45' width='65' height='80' stroke='#4A5260' stroke-width='2'/><circle cx='50' cy='45' r='5' fill='#FF5E1A'/><circle cx='115' cy='45' r='5' fill='#FF5E1A'/><rect x='165' y='45' width='65' height='80' rx='32' stroke='#E6EAF0' stroke-width='2'/><text x='82' y='150' fill='#FF5E1A' font-family='monospace' font-size='9' text-anchor='middle'>STRESS SPIKES</text><text x='197' y='150' fill='#E6EAF0' font-family='monospace' font-size='9' text-anchor='middle'>EVEN FLOW</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "03 \u00b7 MATERIALS",
+        "q": "Are airplane windows made of glass?",
+        "slides": [
+          {
+            "kicker": "01 / STRETCHED ACRYLIC",
+            "headline": "No\u2014they're high-grade stretched acrylic.",
+            "body": "Acrylic is half the weight of glass, resists shattering, and flexes slightly as the aluminum fuselage expands like a balloon at cruising altitude.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M70 110 Q140 60 210 110' stroke='#FF5E1A' stroke-width='3' fill='none'/><text x='140' y='148' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>LIGHTER \u00b7 FLEXIBLE \u00b7 SHATTER-RESISTANT</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "04 \u00b7 DEEP DIVE",
+        "q": "Why do flight attendants make you open the shade for takeoff?",
+        "slides": [
+          {
+            "kicker": "01 / SITUATIONAL AWARENESS",
+            "headline": "It's for the 90-second evacuation rule.",
+            "body": "Open shades let your eyes adjust to outside lighting and let crew instantly spot fire or debris outside before opening an emergency exit.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='95' y='35' width='90' height='110' rx='40' stroke='#E6EAF0' stroke-width='2'/><circle cx='140' cy='90' r='16' stroke='#FF5E1A' stroke-width='2'/><circle cx='140' cy='90' r='5' fill='#FF5E1A'/><text x='140' y='168' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>CLEAR LINE OF SIGHT IN EMERGENCIES</text></svg>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lock",
+    "zone": "Everyday Tech",
+    "title": "How a Pin Tumbler Lock Knows Your Key",
+    "tag": "TECH \u00b7 MECHANICS",
+    "slides": [
+      {
+        "kicker": "01 / THE HOOK",
+        "headline": "Your key is just a physical password of heights.",
+        "body": "Inside your door lock sits a row of spring-loaded metal pins, each cut into two pieces at a different height.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='50' y='45' width='180' height='110' rx='8' stroke='#E6EAF0' stroke-width='2'/><line x1='50' y1='105' x2='230' y2='105' stroke='#FF5E1A' stroke-width='1.5' stroke-dasharray='5 4'/><rect x='85' y='65' width='14' height='55' rx='2' stroke='#E6EAF0' stroke-width='1.5'/><rect x='115' y='58' width='14' height='62' rx='2' stroke='#E6EAF0' stroke-width='1.5'/><rect x='145' y='72' width='14' height='48' rx='2' stroke='#E6EAF0' stroke-width='1.5'/><rect x='175' y='62' width='14' height='58' rx='2' stroke='#E6EAF0' stroke-width='1.5'/><text x='140' y='180' fill='#FF5E1A' font-family='monospace' font-size='10' text-anchor='middle'>THE SHEAR LINE</text></svg>"
+      },
+      {
+        "kicker": "02 / THE SHEAR LINE",
+        "headline": "One misaligned pin blocks the whole cylinder.",
+        "body": "Without the right key, the upper 'driver pins' cross the gap between the inner plug and outer housing\u2014acting like deadbolts.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='70' y='50' width='140' height='50' stroke='#4A5260' stroke-width='1.5'/><rect x='70' y='100' width='140' height='50' stroke='#E6EAF0' stroke-width='2'/><rect x='132' y='68' width='16' height='46' fill='#FF5E1A'/><text x='140' y='175' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>PIN STRADDLES GAP = LOCKED</text></svg>"
+      },
+      {
+        "kicker": "03 / INTERACTIVE",
+        "headline": "Slide the key in to align the shear line.",
+        "body": "Drag the slider to insert the key. Watch each jagged valley lift its pin stack until every split lines up cleanly.",
+        "widget": {
+          "type": "lock-slider"
+        }
+      },
+      {
+        "kicker": "04 / THE TURN",
+        "headline": "Once every gap aligns, the plug spins free.",
+        "body": "With all five splits sitting cleanly on the shear line, nothing bridges the gap anymore\u2014so twisting your wrist retracts the bolt.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='140' cy='95' r='45' stroke='#E6EAF0' stroke-width='2'/><rect x='134' y='72' width='12' height='46' rx='2' stroke='#FF5E1A' stroke-width='2'/><path d='M195 75 A58 58 0 0 1 195 115' stroke='#FF5E1A' stroke-width='2' fill='none'/><text x='140' y='170' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>ALL PINS CLEARED \u00b7 FREE ROTATION</text></svg>"
+      }
+    ],
+    "questions": [
+      {
+        "level": "01 \u00b7 BASICS",
+        "q": "How does lockpicking actually work?",
+        "slides": [
+          {
+            "kicker": "01 / TINY IMPERFECTIONS",
+            "headline": "No lock is machined perfectly.",
+            "body": "A tension wrench twists the plug slightly, binding the tightest pin first. A pick lifts it until it clicks onto the shear line\u2014then repeats one pin at a time.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><line x1='45' y1='95' x2='235' y2='95' stroke='#FF5E1A' stroke-width='1.5' stroke-dasharray='4 4'/><rect x='125' y='55' width='14' height='40' stroke='#E6EAF0' stroke-width='2'/><path d='M60 135 L132 100' stroke='#FF5E1A' stroke-width='2.5' stroke-linecap='round'/><text x='140' y='162' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>ONE PIN AT A TIME</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "02 \u00b7 DESIGN",
+        "q": "How can a master key open 50 different office doors?",
+        "slides": [
+          {
+            "kicker": "01 / MASTER WAFERS",
+            "headline": "Each pin gets a second split.",
+            "body": "Locksmiths drop a thin disc ('master wafer') between the two pins. Now each stack has two valid shear heights\u2014one for your key, one for the master.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='128' y='38' width='24' height='32' stroke='#E6EAF0' stroke-width='2'/><rect x='128' y='74' width='24' height='12' fill='#FF5E1A'/><rect x='128' y='90' width='24' height='40' stroke='#E6EAF0' stroke-width='2'/><text x='140' y='158' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>TWO VALID SHEAR LINES PER PIN</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "03 \u00b7 SECURITY",
+        "q": "How many unique key combinations does a normal house lock have?",
+        "slides": [
+          {
+            "kicker": "01 / COMBINATORICS",
+            "headline": "Fewer than you'd think\u2014often under 5,000.",
+            "body": "A 5-pin lock with 6 depths has 7,776 raw combinations, but steep jumps jam the key. Removing un-cuttable shapes leaves a few thousand real keys.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><text x='140' y='88' fill='#FF5E1A' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>6\u2075 = 7,776</text><text x='140' y='125' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>PRACTICAL UNIQUE KEYS: ~3,000\u20135,000</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "04 \u00b7 DEEP DIVE",
+        "q": "What are 'security pins' that stop lockpickers?",
+        "slides": [
+          {
+            "kicker": "01 / SPOOL & SERRATED PINS",
+            "headline": "Fake notches trick the picker.",
+            "body": "Spool pins are shaped like hourglasses. When lifted under tension, they catch partway and give a fake 'click' (false set) that locks up the cylinder.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M124 45 H156 V62 L147 70 V105 L156 113 V130 H124 V113 L133 105 V70 L124 62 Z' stroke='#FF5E1A' stroke-width='2'/><text x='140' y='158' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>SPOOL PIN CREATES 'FALSE SET'</text></svg>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "induction",
+    "zone": "Kitchen",
+    "title": "How an Induction Stove Boils Water Without Getting Hot",
+    "tag": "KITCHEN \u00b7 ELECTROMAGNETISM",
+    "slides": [
+      {
+        "kicker": "01 / THE HOOK",
+        "headline": "The stove isn't the heater. Your pan is.",
+        "body": "Under the smooth glass sits a copper coil that stays cool. It turns your metal pan itself into the heating element.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='62' width='150' height='46' rx='6' stroke='#E6EAF0' stroke-width='2'/><line x1='215' y1='78' x2='252' y2='78' stroke='#E6EAF0' stroke-width='3' stroke-linecap='round'/><line x1='35' y1='116' x2='245' y2='116' stroke='#4A5260' stroke-width='2'/><ellipse cx='140' cy='140' rx='65' ry='14' stroke='#FF5E1A' stroke-width='2'/><ellipse cx='140' cy='140' rx='40' ry='8' stroke='#FF5E1A' stroke-width='1.5'/><text x='140' y='180' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>COPPER COIL UNDER GLASS</text></svg>"
+      },
+      {
+        "kicker": "02 / EDDY CURRENTS",
+        "headline": "Alternating magnetic fields stir up heat.",
+        "body": "High-frequency AC current flips a magnetic field 25,000 times a second, inducing swirling electrical 'eddy currents' inside the iron pan.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='65' y='55' width='150' height='55' rx='6' stroke='#E6EAF0' stroke-width='2'/><circle cx='110' cy='82' r='16' stroke='#FF5E1A' stroke-width='2' stroke-dasharray='5 3'/><circle cx='170' cy='82' r='16' stroke='#FF5E1A' stroke-width='2' stroke-dasharray='5 3'/><path d='M100 140 C100 115 110 115 110 100 M170 140 C170 115 180 115 180 100' stroke='#FF5E1A' stroke-width='1.5'/><text x='140' y='174' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>ELECTRICAL RESISTANCE -> INSTANT HEAT</text></svg>"
+      },
+      {
+        "kicker": "03 / INTERACTIVE",
+        "headline": "Test Cast Iron vs. Glass on the burner.",
+        "body": "Crank the power slider and switch cookware. Watch why magnetic iron heats up instantly while glass stays ice cold.",
+        "widget": {
+          "type": "induction-widget"
+        }
+      },
+      {
+        "kicker": "04 / EFFICIENCY",
+        "headline": "85% of the energy goes straight into your food.",
+        "body": "Gas stoves waste over half their heat warming the kitchen air. Induction puts heat directly inside the metal base\u2014boiling water twice as fast.",
+        "svg": "<svg viewBox='0 0 280 200' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='50' y='105' width='50' height='50' fill='#2A303C' stroke='#8A94A6' stroke-width='1.5'/><rect x='115' y='80' width='50' height='75' fill='#2A303C' stroke='#E6EAF0' stroke-width='1.5'/><rect x='180' y='50' width='50' height='105' fill='#FF5E1A'/><text x='75' y='174' fill='#8A94A6' font-family='monospace' font-size='9' text-anchor='middle'>GAS 40%</text><text x='140' y='174' fill='#E6EAF0' font-family='monospace' font-size='9' text-anchor='middle'>COIL 70%</text><text x='205' y='174' fill='#FF5E1A' font-family='monospace' font-size='9' text-anchor='middle'>IND 85%</text></svg>"
+      }
+    ],
+    "questions": [
+      {
+        "level": "01 \u00b7 BASICS",
+        "q": "Will I burn my hand if I touch the burner while it's on?",
+        "slides": [
+          {
+            "kicker": "01 / NOT MAGNETIC",
+            "headline": "Your hand won't heat up\u2014but the pan heats the glass.",
+            "body": "Your hand isn't magnetic, so the coil ignores it. However, a scorching hot pan conducts heat back down into the glass, so it still gets warm after cooking.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='75' y='45' width='130' height='35' rx='5' stroke='#FF5E1A' stroke-width='2'/><line x1='45' y1='96' x2='235' y2='96' stroke='#E6EAF0' stroke-width='2'/><path d='M120 82 V94 M140 82 V94 M160 82 V94' stroke='#FF5E1A' stroke-width='1.5'/><text x='140' y='148' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>RESIDUAL HEAT COMES FROM THE PAN</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "02 \u00b7 MATERIALS",
+        "q": "Why doesn't an aluminum pan work on induction?",
+        "slides": [
+          {
+            "kicker": "01 / LOW RESISTANCE",
+            "headline": "Aluminum conducts too easily to get hot.",
+            "body": "You need a ferromagnetic metal with electrical resistance (like iron or magnetic steel). If a fridge magnet doesn't stick to the bottom, induction won't work.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='70' y='55' width='140' height='40' rx='6' stroke='#E6EAF0' stroke-width='2'/><path d='M125 110 V135 H155 V110' stroke='#FF5E1A' stroke-width='3' fill='none'/><text x='140' y='162' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>THE FRIDGE MAGNET TEST</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "03 \u00b7 SOUND",
+        "q": "Why do induction stoves sometimes hum or buzz?",
+        "slides": [
+          {
+            "kicker": "01 / MAGNETOSTRICTION",
+            "headline": "The magnetic field physically vibrates the pan.",
+            "body": "At high power, rapid magnetic pulses make multi-layered pans flex microscopically\u2014turning your skillet into a tiny, quiet speaker.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='80' y='65' width='120' height='40' rx='6' stroke='#E6EAF0' stroke-width='2'/><path d='M62 72 Q54 85 62 98 M218 72 Q226 85 218 98' stroke='#FF5E1A' stroke-width='2'/><text x='140' y='148' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>PAN LAYERS VIBRATE AT HIGH POWER</text></svg>"
+          }
+        ]
+      },
+      {
+        "level": "04 \u00b7 DEEP DIVE",
+        "q": "How does it heat up faster than a literal open flame?",
+        "slides": [
+          {
+            "kicker": "01 / ZERO THERMAL MIDDLEMAN",
+            "headline": "No air gap. No heat transfer delay.",
+            "body": "A gas flame has to heat air, which heats the pan's outer surface, which conducts inward. Induction generates heat directly inside the metal molecules.",
+            "svg": "<svg viewBox='0 0 280 180' fill='none' xmlns='http://www.w3.org/2000/svg'><rect x='70' y='55' width='140' height='50' rx='6' stroke='#FF5E1A' stroke-width='2.5'/><circle cx='105' cy='80' r='5' fill='#FF5E1A'/><circle cx='140' cy='80' r='5' fill='#FF5E1A'/><circle cx='175' cy='80' r='5' fill='#FF5E1A'/><text x='140' y='148' fill='#8A94A6' font-family='monospace' font-size='10' text-anchor='middle'>HEAT GENERATED INSIDE THE METAL</text></svg>"
+          }
+        ]
+      }
+    ]
+  }
+]
