@@ -6,7 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0E1014" />
-  <title>How Everyday Things Work</title>
+  <title>DEKT Daily — How Everyday Things Actually Work</title>
+  <meta name="description" content="Productive doomscrolling. Interactive visual breakdowns of how everyday things actually work." />
+  <meta property="og:title" content="DEKT Daily — How Everyday Things Actually Work" />
+  <meta property="og:description" content="Interactive visual breakdowns of everyday tech. New deck daily." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dektdaily.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1014'/%3E%3Ctext x='32' y='39' fill='%23E6EAF0' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle'%3ED%3C/text%3E%3Crect x='18' y='46' width='28' height='4' rx='2' fill='%23FF5E1A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -53,7 +60,7 @@
       right: 0;
       z-index: 30;
       padding: calc(env(safe-area-inset-top, 10px) + 8px) 16px 12px;
-      background: linear-gradient(180deg, rgba(14,16,20,0.92) 0%, rgba(14,16,20,0.65) 70%, rgba(14,16,20,0) 100%);
+      background: linear-gradient(180deg, rgba(14,16,20,0.94) 0%, rgba(14,16,20,0.72) 70%, rgba(14,16,20,0) 100%);
       pointer-events: none;
     }
 
@@ -72,12 +79,49 @@
     .progress-seg.active { background: var(--accent); }
     .progress-seg.done { background: rgba(230, 234, 240, 0.65); }
 
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      min-width: 68px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .brand-mark-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .brand-mark-bar {
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
     .nav-row {
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      gap: 20px;
-      pointer-events: auto;
+      gap: 16px;
     }
 
     .nav-tab {
@@ -106,9 +150,6 @@
     }
 
     .zone-back-pill {
-      position: absolute;
-      left: 16px;
-      top: calc(env(safe-area-inset-top, 10px) + 22px);
       background: rgba(22, 26, 34, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
@@ -117,7 +158,6 @@
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
-      pointer-events: auto;
       display: none;
     }
 
@@ -140,15 +180,15 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 88px 22px 84px;
+      padding: 86px 22px 86px;
       user-select: none;
     }
 
     /* Tap zones for horizontal stepping */
     .tap-left, .tap-right {
       position: absolute;
-      top: 84px;
-      bottom: 84px;
+      top: 80px;
+      bottom: 80px;
       width: 28%;
       z-index: 10;
     }
@@ -162,9 +202,6 @@
       flex-direction: column;
       gap: 16px;
       pointer-events: none;
-    }
-    .slide-content.interactive-enabled {
-      pointer-events: auto;
     }
 
     .slide-tag {
@@ -236,11 +273,12 @@
       background: #252B36;
       border-radius: 999px;
       outline: none;
+      touch-action: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;
@@ -315,7 +353,7 @@
       line-height: 1.35;
     }
 
-    /* Corner Actions */
+    /* Corner Actions & Bottom Hint */
     .corner-btn {
       position: absolute;
       bottom: calc(env(safe-area-inset-bottom, 12px) + 16px);
@@ -340,6 +378,21 @@
       color: var(--accent);
       border-color: var(--accent);
       background: var(--accent-dim);
+    }
+
+    .slide-hint {
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 28px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 24;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      opacity: 0.72;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     /* Zones & Saved Grid Views */
@@ -413,7 +466,7 @@
       display: none;
       flex-direction: column;
       justify-content: center;
-      padding: 88px 22px 88px;
+      padding: 86px 22px 86px;
     }
     .answer-modal.open { display: flex; }
 
@@ -450,6 +503,16 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* Short viewport polish (TikTok in-app browser / compact phones) */
+    @media (max-height: 700px) {
+      .topic-card, .answer-modal { padding: 74px 18px 74px; }
+      .slide-content { gap: 11px; }
+      .slide-headline { font-size: 22px; }
+      .slide-body { font-size: 14px; }
+      .visual-stage { min-height: 175px; padding: 12px; }
+      .q-item { padding: 10px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -457,23 +520,32 @@
     <!-- Top Header -->
     <div class="top-header">
       <div class="progress-bar" id="progressBar"></div>
-      <button class="zone-back-pill" id="zoneBackBtn">← Zones</button>
-      <div class="nav-row" id="navRow">
-        <button class="nav-tab active" data-tab="explore">Explore</button>
-        <button class="nav-tab" data-tab="zones">Zones</button>
-        <button class="nav-tab" data-tab="saved">Saved</button>
+      <div class="header-bar">
+        <div class="brand-slot">
+          <button class="brand-mark" id="brandMarkBtn" aria-label="DEKT Daily Home">
+            <span class="brand-mark-text">DEKT</span>
+            <span class="brand-mark-bar"></span>
+          </button>
+          <button class="zone-back-pill" id="zoneBackBtn">← Zones</button>
+        </div>
+        <div class="nav-row" id="navRow">
+          <button class="nav-tab active" data-tab="explore">Explore</button>
+          <button class="nav-tab" data-tab="zones">Zones</button>
+          <button class="nav-tab" data-tab="saved">Saved</button>
+        </div>
       </div>
     </div>
 
     <!-- Main Feed -->
     <div class="feed-container" id="feedContainer"></div>
 
-    <!-- Corner Actions -->
+    <!-- Corner Actions & Slide Cue -->
     <button class="corner-btn like-btn" id="likeBtn" aria-label="Like">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
       </svg>
     </button>
+    <div class="slide-hint" id="slideHint">1 / 5 · TAP OR SWIPE</div>
     <button class="corner-btn save-btn" id="saveBtn" aria-label="Save">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
@@ -491,7 +563,7 @@
       <div class="grid-title">Saved Breakdowns</div>
       <div class="tile-grid" id="savedGrid"></div>
       <div class="empty-state" id="savedEmpty" style="display:none;">
-        No saved breakdowns yet.<br/>Tap the bookmark icon on any topic to save it here.
+        No saved breakdowns yet.<br/>Tap the bookmark icon on any deck to save it here.
       </div>
     </div>
 
@@ -509,7 +581,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'htw_state_v1';
+    const STORAGE_KEY = 'dekt_state_v1';
     let allTopics = [];
     let activeFeed = [];
     let currentTab = 'explore';
@@ -517,10 +589,10 @@
     let currentTopicIndex = 0;
     const slideIndexes = {}; // topicId -> current slide idx
 
-    // Persistent state
+    // Persistent state (migrates from old key if present)
     let state = { likes: [], saves: [], answered: [] };
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('htw_state_v1'));
       if (saved) state = { likes: saved.likes || [], saves: saved.saves || [], answered: saved.answered || [] };
     } catch (e) {}
 
@@ -537,9 +609,11 @@
     const progressBarEl = document.getElementById('progressBar');
     const likeBtn = document.getElementById('likeBtn');
     const saveBtn = document.getElementById('saveBtn');
+    const slideHintEl = document.getElementById('slideHint');
     const zonesView = document.getElementById('zonesView');
     const savedView = document.getElementById('savedView');
     const zoneBackBtn = document.getElementById('zoneBackBtn');
+    const brandMarkBtn = document.getElementById('brandMarkBtn');
 
     async function init() {
       try {
@@ -550,8 +624,34 @@
         renderZones();
         updateHeaderAndActions();
       } catch (err) {
-        feedEl.innerHTML = `<div style="padding:120px 24px;text-align:center;color:#8A94A6;font-family:monospace;font-size:13px;">Could not load topics.json.<br/><br/>Host this folder on GitHub Pages, Netlify, or Vercel (or run a local server) so fetch('./topics.json') works.</div>`;
+        feedEl.innerHTML = `<div style="padding:120px 24px;text-align:center;color:#8A94A6;font-family:monospace;font-size:13px;">Could not load topics.json.<br/><br/>Make sure topics.json is in the same folder as index.html.</div>`;
       }
+    }
+
+    function attachHorizontalSwipe(el, onLeft, onRight) {
+      let startX = 0;
+      let startY = 0;
+      let ignore = false;
+
+      el.addEventListener('touchstart', (e) => {
+        if (e.target.closest('input[type="range"], button')) {
+          ignore = true;
+          return;
+        }
+        ignore = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      el.addEventListener('touchend', (e) => {
+        if (ignore || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      }, { passive: true });
     }
 
     function renderFeed() {
@@ -571,6 +671,8 @@
 
         card.querySelector('.tap-left').addEventListener('click', () => stepSlide(topic, -1));
         card.querySelector('.tap-right').addEventListener('click', () => stepSlide(topic, 1));
+        attachHorizontalSwipe(card, () => stepSlide(topic, 1), () => stepSlide(topic, -1));
+
         feedEl.appendChild(card);
         renderSlide(topic);
       });
@@ -590,7 +692,6 @@
 
       // Deep Dive Questions Slide
       if (sIdx === topic.slides.length) {
-        container.classList.add('interactive-enabled');
         const qHtml = topic.questions.map((q, qi) => {
           const key = `${topic.id}:${qi}`;
           const isDone = state.answered.includes(key);
@@ -621,7 +722,6 @@
       }
 
       const slide = topic.slides[sIdx];
-      container.classList.remove('interactive-enabled');
       container.innerHTML = `
         <div class="slide-tag">${slide.kicker} · ${topic.tag}</div>
         <div class="slide-headline">${slide.headline}</div>
@@ -741,269 +841,4 @@
         const heights = [44, 51, 39, 47];
         const update = () => {
           const v = Number(range.value) / 100;
-          stage.querySelector('#lock-val').textContent = `${Math.round(v * 100)}%`;
-          [1,2,3,4].forEach((n, i) => {
-            const targetY = 68 - heights[i];
-            const y = starts[i] + (targetY - starts[i]) * v;
-            const el = stage.querySelector(`#p${n}`);
-            el.setAttribute('y', y.toFixed(1));
-            el.setAttribute('stroke', v > 0.94 ? '#FF5E1A' : '#E6EAF0');
-          });
-          const unlocked = v > 0.94;
-          stage.querySelector('#lock-status').textContent = unlocked ? 'SHEAR LINE CLEAR · READY TO TURN!' : 'PINS BLOCKING SHEAR LINE';
-          stage.querySelector('#lock-status').setAttribute('fill', unlocked ? '#FF5E1A' : '#8A94A6');
-        };
-        range.addEventListener('input', update);
-        update();
-      } else if (type === 'induction-widget') {
-        let mat = 'iron';
-        stage.innerHTML = `
-          <svg viewBox="0 0 280 130" fill="none">
-            <rect id="ind-pan" x="75" y="34" width="130" height="42" rx="6" stroke="#E6EAF0" stroke-width="2"/>
-            <line x1="40" y1="86" x2="240" y2="86" stroke="#4A5260" stroke-width="2"/>
-            <ellipse cx="140" cy="102" rx="55" ry="10" stroke="#FF5E1A" stroke-width="2"/>
-            <text x="140" y="60" fill="#E6EAF0" font-family="monospace" font-size="11" text-anchor="middle" id="ind-temp">72°F</text>
-          </svg>
-          <div class="widget-controls">
-            <div class="pill-toggle-group">
-              <button class="pill-btn active" data-mat="iron">CAST IRON</button>
-              <button class="pill-btn" data-mat="glass">GLASS POT</button>
-            </div>
-            <div class="widget-row"><span>COIL POWER</span><span class="widget-val" id="ind-val">50%</span></div>
-            <input type="range" min="0" max="100" value="50" id="ind-range" />
-          </div>
-        `;
-        const range = stage.querySelector('#ind-range');
-        const update = () => {
-          const p = Number(range.value);
-          stage.querySelector('#ind-val').textContent = `${p}%`;
-          if (mat === 'iron') {
-            const temp = Math.round(72 + p * 3.8);
-            stage.querySelector('#ind-temp').textContent = `${temp}°F · HEATING`;
-            stage.querySelector('#ind-temp').setAttribute('fill', p > 20 ? '#FF5E1A' : '#E6EAF0');
-            stage.querySelector('#ind-pan').setAttribute('stroke', p > 20 ? '#FF5E1A' : '#E6EAF0');
-          } else {
-            stage.querySelector('#ind-temp').textContent = `72°F · NO MAGNETIC FIELD`;
-            stage.querySelector('#ind-temp').setAttribute('fill', '#8A94A6');
-            stage.querySelector('#ind-pan').setAttribute('stroke', '#8A94A6');
-          }
-        };
-        stage.querySelectorAll('.pill-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            mat = btn.dataset.mat;
-            stage.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-            update();
-          });
-        });
-        range.addEventListener('input', update);
-        update();
-      }
-    }
-
-    function stepSlide(topic, delta) {
-      const max = totalSlidesFor(topic) - 1;
-      const next = Math.max(0, Math.min(max, (slideIndexes[topic.id] || 0) + delta));
-      if (next !== slideIndexes[topic.id]) {
-        slideIndexes[topic.id] = next;
-        renderSlide(topic);
-        updateHeaderAndActions();
-      }
-    }
-
-    function updateHeaderAndActions() {
-      const topic = activeFeed[currentTopicIndex];
-      if (!topic) {
-        progressBarEl.innerHTML = '';
-        return;
-      }
-      const total = totalSlidesFor(topic);
-      const cur = slideIndexes[topic.id] || 0;
-      progressBarEl.innerHTML = Array.from({ length: total }, (_, i) =>
-        `<div class="progress-seg ${i < cur ? 'done' : i === cur ? 'active' : ''}"></div>`
-      ).join('');
-
-      likeBtn.classList.toggle('active', state.likes.includes(topic.id));
-      saveBtn.classList.toggle('active', state.saves.includes(topic.id));
-    }
-
-    // Scroll tracking
-    let scrollTimer = null;
-    feedEl.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const idx = Math.round(feedEl.scrollTop / feedEl.clientHeight);
-        if (idx !== currentTopicIndex && idx >= 0 && idx < activeFeed.length) {
-          currentTopicIndex = idx;
-          updateHeaderAndActions();
-        }
-      }, 60);
-    });
-
-    // Like & Save
-    likeBtn.addEventListener('click', () => {
-      const topic = activeFeed[currentTopicIndex];
-      if (!topic) return;
-      const i = state.likes.indexOf(topic.id);
-      if (i >= 0) state.likes.splice(i, 1); else state.likes.push(topic.id);
-      saveState();
-      updateHeaderAndActions();
-    });
-
-    saveBtn.addEventListener('click', () => {
-      const topic = activeFeed[currentTopicIndex];
-      if (!topic) return;
-      const i = state.saves.indexOf(topic.id);
-      if (i >= 0) state.saves.splice(i, 1); else state.saves.push(topic.id);
-      saveState();
-      updateHeaderAndActions();
-    });
-
-    // Tabs
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
-    });
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-      zonesView.classList.toggle('visible', tab === 'zones');
-      savedView.classList.toggle('visible', tab === 'saved');
-      zoneBackBtn.style.display = 'none';
-
-      const showFeedControls = tab === 'explore';
-      likeBtn.style.display = showFeedControls ? 'flex' : 'none';
-      saveBtn.style.display = showFeedControls ? 'flex' : 'none';
-      progressBarEl.style.visibility = showFeedControls ? 'visible' : 'hidden';
-
-      if (tab === 'explore') {
-        currentZoneFilter = null;
-        activeFeed = [...allTopics];
-        renderFeed();
-      } else if (tab === 'saved') {
-        renderSaved();
-      }
-    }
-
-    function renderZones() {
-      const counts = {};
-      allTopics.forEach(t => counts[t.zone] = (counts[t.zone] || 0) + 1);
-      const grid = document.getElementById('zonesGrid');
-      grid.innerHTML = Object.entries(counts).map(([zone, count]) => `
-        <button class="tile" data-zone="${zone}">
-          <div class="tile-tag">${count} TOPIC${count > 1 ? 'S' : ''}</div>
-          <div class="tile-name">${zone}</div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('.tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          currentZoneFilter = tile.dataset.zone;
-          activeFeed = allTopics.filter(t => t.zone === currentZoneFilter);
-          zonesView.classList.remove('visible');
-          zoneBackBtn.style.display = 'block';
-          likeBtn.style.display = 'flex';
-          saveBtn.style.display = 'flex';
-          progressBarEl.style.visibility = 'visible';
-          renderFeed();
-        });
-      });
-    }
-
-    zoneBackBtn.addEventListener('click', () => switchTab('zones'));
-
-    function renderSaved() {
-      const savedTopics = allTopics.filter(t => state.saves.includes(t.id));
-      const grid = document.getElementById('savedGrid');
-      const empty = document.getElementById('savedEmpty');
-      empty.style.display = savedTopics.length ? 'none' : 'block';
-      grid.innerHTML = savedTopics.map(t => `
-        <button class="tile" data-id="${t.id}">
-          <div class="tile-tag">${t.zone}</div>
-          <div class="tile-name">${t.title}</div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('.tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          activeFeed = savedTopics;
-          const idx = savedTopics.findIndex(t => t.id === tile.dataset.id);
-          savedView.classList.remove('visible');
-          likeBtn.style.display = 'flex';
-          saveBtn.style.display = 'flex';
-          progressBarEl.style.visibility = 'visible';
-          renderFeed();
-          feedEl.scrollTop = idx * feedEl.clientHeight;
-          currentTopicIndex = idx;
-          updateHeaderAndActions();
-        });
-      });
-    }
-
-    // Deep Dive Modal
-    const answerModal = document.getElementById('answerModal');
-    const modalProgress = document.getElementById('modalProgress');
-    const modalSlideContent = document.getElementById('modalSlideContent');
-
-    function openAnswerModal(topicId, qIdx) {
-      modalTopicId = topicId;
-      modalQIndex = qIdx;
-      modalSlideIndex = 0;
-      const key = `${topicId}:${qIdx}`;
-      if (!state.answered.includes(key)) {
-        state.answered.push(key);
-        saveState();
-      }
-      renderModalSlide();
-      answerModal.classList.add('open');
-    }
-
-    function renderModalSlide() {
-      const topic = allTopics.find(t => t.id === modalTopicId);
-      const q = topic.questions[modalQIndex];
-      const slide = q.slides[modalSlideIndex];
-
-      modalProgress.innerHTML = q.slides.map((_, i) =>
-        `<div class="progress-seg ${i < modalSlideIndex ? 'done' : i === modalSlideIndex ? 'active' : ''}"></div>`
-      ).join('');
-
-      modalSlideContent.innerHTML = `
-        <div class="slide-tag">${q.level} · ${slide.kicker}</div>
-        <div class="slide-headline">${slide.headline}</div>
-        <div class="visual-stage">${slide.svg || ''}</div>
-        <div class="slide-body">${slide.body}</div>
-      `;
-    }
-
-    function closeAnswerModal() {
-      answerModal.classList.remove('open');
-      const topic = allTopics.find(t => t.id === modalTopicId);
-      if (topic) renderSlide(topic);
-    }
-
-    document.getElementById('modalTapLeft').addEventListener('click', () => {
-      if (modalSlideIndex > 0) { modalSlideIndex--; renderModalSlide(); }
-    });
-    document.getElementById('modalTapRight').addEventListener('click', () => {
-      const topic = allTopics.find(t => t.id === modalTopicId);
-      const max = topic.questions[modalQIndex].slides.length - 1;
-      if (modalSlideIndex < max) { modalSlideIndex++; renderModalSlide(); }
-    });
-    document.getElementById('modalBackBtn').addEventListener('click', closeAnswerModal);
-    document.getElementById('modalDoneBtn').addEventListener('click', closeAnswerModal);
-
-    // Keyboard support for desktop testing
-    window.addEventListener('keydown', (e) => {
-      if (answerModal.classList.contains('open')) {
-        if (e.key === 'Escape') closeAnswerModal();
-        if (e.key === 'ArrowRight') document.getElementById('modalTapRight').click();
-        if (e.key === 'ArrowLeft') document.getElementById('modalTapLeft').click();
-        return;
-      }
-      const topic = activeFeed[currentTopicIndex];
-      if (!topic) return;
-      if (e.key === 'ArrowRight') stepSlide(topic, 1);
-      if (e.key === 'ArrowLeft') stepSlide(topic, -1);
-    });
-
-    init();
-  </script>
-</body>
-</html>
+          stage.querySelector
