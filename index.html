@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DEKT Daily" />
   <meta name="theme-color" content="#0E1014" />
   <title>DEKT Daily — How Everyday Things Actually Work</title>
   <meta name="description" content="Productive doomscrolling. Interactive visual breakdowns of how everyday things actually work." />
@@ -13,7 +14,6 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dektdaily.github.io/" />
   <meta name="twitter:card" content="summary" />
-<meta name="apple-mobile-web-app-title" content="DEKT Daily" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,21 +32,21 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-   html, body {
-  height: 100%;
-  width: 100%;
-  background: var(--bg);
-  color: var(--text);
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       overscroll-behavior: none;
     }
 
     .app-shell {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  height: 100%;
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
       margin: 0 auto;
       background: var(--bg);
       overflow: hidden;
@@ -176,7 +176,7 @@
     .topic-card {
       position: relative;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       display: flex;
@@ -515,6 +515,113 @@
       .visual-stage { min-height: 175px; padding: 12px; }
       .q-item { padding: 10px 12px; }
     }
+
+    /* Smart Install Bar & Sheet */
+    .install-pill {
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 72px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(22, 26, 34, 0.96);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .install-pill.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .install-pill-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .install-pill-btn span { color: var(--accent); }
+    .install-pill-close {
+      background: rgba(230, 234, 240, 0.08);
+      border: none;
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .install-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      background: rgba(7, 8, 10, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .install-sheet.open { display: flex; }
+    .install-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: env(safe-area-inset-bottom, 8px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .install-card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .install-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .install-steps {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #B4BCCB;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .install-steps strong { color: var(--text); }
+    .install-got-it {
+      margin-top: 4px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -579,6 +686,21 @@
       <div class="tap-right" id="modalTapRight"></div>
       <div class="slide-content" id="modalSlideContent"></div>
       <button class="modal-done-btn" id="modalDoneBtn">Done · Back to questions ✓</button>
+    </div>
+
+    <!-- Smart Install Pill & Instructions Sheet -->
+    <div class="install-pill" id="installPill">
+      <button class="install-pill-btn" id="installPillBtn"><span>+</span> Add DEKT to Home Screen</button>
+      <button class="install-pill-close" id="installDismissBtn" aria-label="Dismiss">✕</button>
+    </div>
+
+    <div class="install-sheet" id="installSheet">
+      <div class="install-card">
+        <div class="install-card-tag">DEKT DAILY APP</div>
+        <div class="install-card-title">Add to your Home Screen</div>
+        <div class="install-steps" id="installSteps"></div>
+        <button class="install-got-it" id="installGotItBtn">Got it</button>
+      </div>
     </div>
   </div>
 
@@ -909,6 +1031,7 @@
         slideIndexes[topic.id] = next;
         renderSlide(topic);
         updateHeaderAndActions();
+        if (next >= 2) maybeShowInstallPill();
       }
     }
 
@@ -963,6 +1086,7 @@
       if (i >= 0) state.saves.splice(i, 1); else state.saves.push(topic.id);
       saveState();
       updateHeaderAndActions();
+      maybeShowInstallPill();
     });
 
     // Tabs & Brand Home
@@ -1117,6 +1241,65 @@
       if (!topic) return;
       if (e.key === 'ArrowRight') stepSlide(topic, 1);
       if (e.key === 'ArrowLeft') stepSlide(topic, -1);
+    });
+
+    // Smart Install Prompt
+    const installPill = document.getElementById('installPill');
+    const installSheet = document.getElementById('installSheet');
+    const installSteps = document.getElementById('installSteps');
+    let deferredInstallPrompt = null;
+    let installTriggered = false;
+
+    const ua = navigator.userAgent || '';
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
+    const isInAppBrowser = /TikTok|BytedanceWebview|musical_ly|Instagram|FBAN|FBAV/i.test(ua);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function maybeShowInstallPill() {
+      if (installTriggered || isStandalone || !isMobile) return;
+      if (localStorage.getItem('dekt_install_dismissed') === '1') return;
+      installTriggered = true;
+      installPill.classList.add('show');
+    }
+
+    function dismissInstallPill() {
+      installPill.classList.remove('show');
+      installSheet.classList.remove('open');
+      try { localStorage.setItem('dekt_install_dismissed', '1'); } catch (e) {}
+    }
+
+    document.getElementById('installDismissBtn').addEventListener('click', dismissInstallPill);
+    document.getElementById('installGotItBtn').addEventListener('click', dismissInstallPill);
+    installSheet.addEventListener('click', (e) => {
+      if (e.target === installSheet) installSheet.classList.remove('open');
+    });
+
+    document.getElementById('installPillBtn').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        dismissInstallPill();
+        return;
+      }
+      if (isInAppBrowser) {
+        installSteps.innerHTML = `
+          <div>1. Tap <strong>•••</strong> in the top-right corner.</div>
+          <div>2. Choose <strong>Open in browser</strong> (Safari / Chrome).</div>
+          <div>3. Tap <strong>Share → Add to Home Screen</strong>.</div>
+        `;
+      } else {
+        installSteps.innerHTML = `
+          <div>1. Tap the <strong>Share</strong> icon (square with arrow) at the bottom of Safari.</div>
+          <div>2. Scroll down and tap <strong>Add to Home Screen</strong>.</div>
+        `;
+      }
+      installSheet.classList.add('open');
     });
 
     init();
