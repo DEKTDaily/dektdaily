@@ -841,4 +841,283 @@
         const heights = [44, 51, 39, 47];
         const update = () => {
           const v = Number(range.value) / 100;
-          stage.querySelector
+          stage.querySelector('#lock-val').textContent = `${Math.round(v * 100)}%`;
+          [1,2,3,4].forEach((n, i) => {
+            const targetY = 68 - heights[i];
+            const y = starts[i] + (targetY - starts[i]) * v;
+            const el = stage.querySelector(`#p${n}`);
+            el.setAttribute('y', y.toFixed(1));
+            el.setAttribute('stroke', v > 0.94 ? '#FF5E1A' : '#E6EAF0');
+          });
+          const unlocked = v > 0.94;
+          stage.querySelector('#lock-status').textContent = unlocked ? 'SHEAR LINE CLEAR · READY TO TURN!' : 'PINS BLOCKING SHEAR LINE';
+          stage.querySelector('#lock-status').setAttribute('fill', unlocked ? '#FF5E1A' : '#8A94A6');
+        };
+        range.addEventListener('input', update);
+        update();
+      } else if (type === 'induction-widget') {
+        let mat = 'iron';
+        stage.innerHTML = `
+          <svg viewBox="0 0 280 130" fill="none">
+            <rect id="ind-pan" x="75" y="34" width="130" height="42" rx="6" stroke="#E6EAF0" stroke-width="2"/>
+            <line x1="40" y1="86" x2="240" y2="86" stroke="#4A5260" stroke-width="2"/>
+            <ellipse cx="140" cy="102" rx="55" ry="10" stroke="#FF5E1A" stroke-width="2"/>
+            <text x="140" y="60" fill="#E6EAF0" font-family="monospace" font-size="11" text-anchor="middle" id="ind-temp">72°F</text>
+          </svg>
+          <div class="widget-controls">
+            <div class="pill-toggle-group">
+              <button class="pill-btn active" data-mat="iron">CAST IRON</button>
+              <button class="pill-btn" data-mat="glass">GLASS POT</button>
+            </div>
+            <div class="widget-row"><span>COIL POWER</span><span class="widget-val" id="ind-val">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="ind-range" />
+          </div>
+        `;
+        const range = stage.querySelector('#ind-range');
+        const update = () => {
+          const p = Number(range.value);
+          stage.querySelector('#ind-val').textContent = `${p}%`;
+          if (mat === 'iron') {
+            const temp = Math.round(72 + p * 3.8);
+            stage.querySelector('#ind-temp').textContent = `${temp}°F · HEATING`;
+            stage.querySelector('#ind-temp').setAttribute('fill', p > 20 ? '#FF5E1A' : '#E6EAF0');
+            stage.querySelector('#ind-pan').setAttribute('stroke', p > 20 ? '#FF5E1A' : '#E6EAF0');
+          } else {
+            stage.querySelector('#ind-temp').textContent = `72°F · NO MAGNETIC FIELD`;
+            stage.querySelector('#ind-temp').setAttribute('fill', '#8A94A6');
+            stage.querySelector('#ind-pan').setAttribute('stroke', '#8A94A6');
+          }
+        };
+        stage.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            mat = btn.dataset.mat;
+            stage.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+            update();
+          });
+        });
+        range.addEventListener('input', update);
+        update();
+      }
+    }
+
+    function stepSlide(topic, delta) {
+      const max = totalSlidesFor(topic) - 1;
+      const next = Math.max(0, Math.min(max, (slideIndexes[topic.id] || 0) + delta));
+      if (next !== slideIndexes[topic.id]) {
+        slideIndexes[topic.id] = next;
+        renderSlide(topic);
+        updateHeaderAndActions();
+      }
+    }
+
+    function updateHeaderAndActions() {
+      const topic = activeFeed[currentTopicIndex];
+      if (!topic) {
+        progressBarEl.innerHTML = '';
+        slideHintEl.textContent = '';
+        return;
+      }
+      const total = totalSlidesFor(topic);
+      const cur = slideIndexes[topic.id] || 0;
+      progressBarEl.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<div class="progress-seg ${i < cur ? 'done' : i === cur ? 'active' : ''}"></div>`
+      ).join('');
+
+      slideHintEl.textContent = cur === total - 1
+        ? `${cur + 1} / ${total} · SWIPE UP FOR NEXT`
+        : `${cur + 1} / ${total} · TAP OR SWIPE`;
+
+      likeBtn.classList.toggle('active', state.likes.includes(topic.id));
+      saveBtn.classList.toggle('active', state.saves.includes(topic.id));
+    }
+
+    // Scroll tracking
+    let scrollTimer = null;
+    feedEl.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(feedEl.scrollTop / feedEl.clientHeight);
+        if (idx !== currentTopicIndex && idx >= 0 && idx < activeFeed.length) {
+          currentTopicIndex = idx;
+          updateHeaderAndActions();
+        }
+      }, 60);
+    });
+
+    // Like & Save
+    likeBtn.addEventListener('click', () => {
+      const topic = activeFeed[currentTopicIndex];
+      if (!topic) return;
+      const i = state.likes.indexOf(topic.id);
+      if (i >= 0) state.likes.splice(i, 1); else state.likes.push(topic.id);
+      saveState();
+      updateHeaderAndActions();
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const topic = activeFeed[currentTopicIndex];
+      if (!topic) return;
+      const i = state.saves.indexOf(topic.id);
+      if (i >= 0) state.saves.splice(i, 1); else state.saves.push(topic.id);
+      saveState();
+      updateHeaderAndActions();
+    });
+
+    // Tabs & Brand Home
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+    brandMarkBtn.addEventListener('click', () => switchTab('explore'));
+
+    function setFeedControlsVisible(visible) {
+      likeBtn.style.display = visible ? 'flex' : 'none';
+      saveBtn.style.display = visible ? 'flex' : 'none';
+      slideHintEl.style.display = visible ? 'block' : 'none';
+      progressBarEl.style.visibility = visible ? 'visible' : 'hidden';
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      zonesView.classList.toggle('visible', tab === 'zones');
+      savedView.classList.toggle('visible', tab === 'saved');
+      zoneBackBtn.style.display = 'none';
+      brandMarkBtn.style.display = 'inline-flex';
+
+      setFeedControlsVisible(tab === 'explore');
+
+      if (tab === 'explore') {
+        currentZoneFilter = null;
+        activeFeed = [...allTopics];
+        renderFeed();
+      } else if (tab === 'saved') {
+        renderSaved();
+      }
+    }
+
+    function renderZones() {
+      const counts = {};
+      allTopics.forEach(t => counts[t.zone] = (counts[t.zone] || 0) + 1);
+      const grid = document.getElementById('zonesGrid');
+      grid.innerHTML = Object.entries(counts).map(([zone, count]) => `
+        <button class="tile" data-zone="${zone}">
+          <div class="tile-tag">${count} DECK${count > 1 ? 'S' : ''}</div>
+          <div class="tile-name">${zone}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          currentZoneFilter = tile.dataset.zone;
+          activeFeed = allTopics.filter(t => t.zone === currentZoneFilter);
+          zonesView.classList.remove('visible');
+          brandMarkBtn.style.display = 'none';
+          zoneBackBtn.style.display = 'block';
+          setFeedControlsVisible(true);
+          renderFeed();
+        });
+      });
+    }
+
+    zoneBackBtn.addEventListener('click', () => switchTab('zones'));
+
+    function renderSaved() {
+      const savedTopics = allTopics.filter(t => state.saves.includes(t.id));
+      const grid = document.getElementById('savedGrid');
+      const empty = document.getElementById('savedEmpty');
+      empty.style.display = savedTopics.length ? 'none' : 'block';
+      grid.innerHTML = savedTopics.map(t => `
+        <button class="tile" data-id="${t.id}">
+          <div class="tile-tag">${t.zone}</div>
+          <div class="tile-name">${t.title}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          activeFeed = savedTopics;
+          const idx = savedTopics.findIndex(t => t.id === tile.dataset.id);
+          savedView.classList.remove('visible');
+          setFeedControlsVisible(true);
+          renderFeed();
+          feedEl.scrollTop = idx * feedEl.clientHeight;
+          currentTopicIndex = idx;
+          updateHeaderAndActions();
+        });
+      });
+    }
+
+    // Deep Dive Modal
+    const answerModal = document.getElementById('answerModal');
+    const modalProgress = document.getElementById('modalProgress');
+    const modalSlideContent = document.getElementById('modalSlideContent');
+
+    function openAnswerModal(topicId, qIdx) {
+      modalTopicId = topicId;
+      modalQIndex = qIdx;
+      modalSlideIndex = 0;
+      const key = `${topicId}:${qIdx}`;
+      if (!state.answered.includes(key)) {
+        state.answered.push(key);
+        saveState();
+      }
+      renderModalSlide();
+      answerModal.classList.add('open');
+    }
+
+    function renderModalSlide() {
+      const topic = allTopics.find(t => t.id === modalTopicId);
+      const q = topic.questions[modalQIndex];
+      const slide = q.slides[modalSlideIndex];
+
+      modalProgress.innerHTML = q.slides.map((_, i) =>
+        `<div class="progress-seg ${i < modalSlideIndex ? 'done' : i === modalSlideIndex ? 'active' : ''}"></div>`
+      ).join('');
+
+      modalSlideContent.innerHTML = `
+        <div class="slide-tag">${q.level} · ${slide.kicker}</div>
+        <div class="slide-headline">${slide.headline}</div>
+        <div class="visual-stage">${slide.svg || ''}</div>
+        <div class="slide-body">${slide.body}</div>
+      `;
+    }
+
+    function closeAnswerModal() {
+      answerModal.classList.remove('open');
+      const topic = allTopics.find(t => t.id === modalTopicId);
+      if (topic) renderSlide(topic);
+    }
+
+    function stepModalSlide(delta) {
+      const topic = allTopics.find(t => t.id === modalTopicId);
+      if (!topic) return;
+      const max = topic.questions[modalQIndex].slides.length - 1;
+      const next = Math.max(0, Math.min(max, modalSlideIndex + delta));
+      if (next !== modalSlideIndex) {
+        modalSlideIndex = next;
+        renderModalSlide();
+      }
+    }
+
+    document.getElementById('modalTapLeft').addEventListener('click', () => stepModalSlide(-1));
+    document.getElementById('modalTapRight').addEventListener('click', () => stepModalSlide(1));
+    attachHorizontalSwipe(answerModal, () => stepModalSlide(1), () => stepModalSlide(-1));
+    document.getElementById('modalBackBtn').addEventListener('click', closeAnswerModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeAnswerModal);
+
+    // Keyboard support for desktop testing
+    window.addEventListener('keydown', (e) => {
+      if (answerModal.classList.contains('open')) {
+        if (e.key === 'Escape') closeAnswerModal();
+        if (e.key === 'ArrowRight') stepModalSlide(1);
+        if (e.key === 'ArrowLeft') stepModalSlide(-1);
+        return;
+      }
+      const topic = activeFeed[currentTopicIndex];
+      if (!topic) return;
+      if (e.key === 'ArrowRight') stepSlide(topic, 1);
+      if (e.key === 'ArrowLeft') stepSlide(topic, -1);
+    });
+
+    init();
+  </script>
+</body>
+</html>
